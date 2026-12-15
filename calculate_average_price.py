@@ -1,22 +1,7 @@
-def calculate_average():
-    prices = []
-    print("Enter price: (end for stop)")
+import total_sum
 
-    while True:
-        user_input = input("Price: ")
-        if user_input.lower() == 'end':
-            break
-        try:
-            price = float(user_input)
-            prices.append(price)
-        except ValueError:
-            print("Enter number or END for stop")
-
-    if prices:
-        average_price = sum(prices) / len(prices)
-        print(f"Average price is: {average_price:.2f}")
-    else:
-        print("You not enter any price.")
-
-#call function
-calculate_average()
+def average_sales(data):
+    average_sales = 0
+    for sale in data:
+        average_sales = total_sum.total_sales(data)/len(data)
+    return round(average_sales,2)
