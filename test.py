@@ -1,3 +1,18 @@
 # this is testing file
 
-print("testing...")
+import csv
+import total_sum
+
+sales_list = []
+
+with open("products/product_info.csv", mode="r", newline="", encoding="utf-8") as file:
+  reader = csv.reader(file)
+  next(reader) #fara cap de tabel
+  
+  for row in reader:
+    row_total = int(row[1])*float(row[2])
+    sales_list.append(row_total)
+
+total_sales = total_sum.total_sales(sales_list)
+print(total_sales)
+#print("testing...")
